@@ -5,3 +5,4 @@ live-deployed.png
 .DS_Store
 __pycache__/
 *.pyc
+live-*.png
