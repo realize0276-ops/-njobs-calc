@@ -1,0 +1,10 @@
+# N잡 계산소 — robots.txt
+# 모든 검색엔진의 수집을 허용합니다.
+
+User-agent: *
+Allow: /
+
+# 검증·개발용 파일은 검색 결과에 노출되지 않게 막아 둡니다.
+Disallow: /tests/
+
+Sitemap: https://realize0276-ops.github.io/-njobs-calc/sitemap.xml
