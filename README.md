@@ -88,13 +88,20 @@ grep -rl "realize0276-ops.github.io/-njobs-calc" . | xargs sed -i 's#realize0276
 
 ### 4-2. GitHub Pages (현재 사용 중)
 
-1. 저장소 → Settings → Pages
-2. Source: **Deploy from a branch** → Branch: `main` / 폴더: `/ (root)`
-3. 잠시 후 `https://realize0276-ops.github.io/-njobs-calc/` 에서 열립니다.
-4. 하위 경로로 배포되므로, `sitemap.xml`의 주소에 저장소 경로까지 포함해야 합니다.
-   ```bash
-   sed -i '' 's#https://realize0276-ops.github.io/-njobs-calc/#https://아이디.github.io/저장소/#g' sitemap.xml
-   ```
+- 저장소: https://github.com/realize0276-ops/-njobs-calc (public)
+- 라이브: **https://realize0276-ops.github.io/-njobs-calc/**
+- 설정: Settings → Pages → Source **Deploy from a branch** / Branch **`gh-pages`** / 폴더 **`/ (root)`**
+  (`build_type: legacy`, HTTPS 적용됨, `.nojekyll` 포함)
+- 코드는 `main`이 원본, `gh-pages`가 배포본입니다. 이 저장소는 `git push` 한 번에 두 브랜치가
+  같이 갱신되도록 push refspec을 걸어 두었습니다(다른 PC에서 clone하면 다시 설정 필요).
+
+  ```bash
+  git config --add remote.origin.push refs/heads/main:refs/heads/main
+  git config --add remote.origin.push refs/heads/main:refs/heads/gh-pages
+  ```
+
+- 하위 경로(`/저장소명/`)에서 서빙되므로 모든 링크는 상대경로여야 하고,
+  `sitemap.xml`·`robots.txt`·`canonical`·`og:*`의 주소에는 저장소 경로까지 포함됩니다.
 
 ### 4-3. 배포 후 할 일
 - [ ] 모든 페이지가 열리는지 확인(특히 `tools/*.html`)
